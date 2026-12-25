@@ -67,9 +67,9 @@ export async function extra(name: string, b: Body) {
 }
 export const hides = async (name: string) => { const x = P.extra[name]; return x?.hide ? (await pack(`m-${name}`, x.hide)).m : null; };
 export const skinParts = () => pack("base", P.body.at);
-/** Faces of the skin that show. Anything under cloth is left out, so it can never poke through. */
-export function showing(base: Pack, masks: (Pack[string] | null)[]) {
-  const hid = (v: number) => masks.some((m) => m && v < 13380 && (m[v >> 3] >> (7 - (v & 7))) & 1), dead = new Uint8Array(base.src.length); base.src.forEach((v, i) => { dead[i] = hid(v) ? 1 : 0; });
+/** Faces of the skin that show. Anything under cloth is left out, so it can never poke through. Nothing below the hem counts as covered. */
+export function showing(base: Pack, masks: (Pack[string] | null)[], legs?: { hide: Pack[string]; hem: number; pos: Float32Array }) {
+  const hid = (v: number) => masks.some((m) => m && v < 13380 && (m[v >> 3] >> (7 - (v & 7))) & 1) || (!!legs && v < 13380 && legs.pos[v * 3 + 1] > legs.hem + 0.2 && !!((legs.hide[v >> 3] >> (7 - (v & 7))) & 1)), dead = new Uint8Array(base.src.length); base.src.forEach((v, i) => { dead[i] = hid(v) ? 1 : 0; });
   const out: number[] = []; for (let i = 0; i < base.i.length; i += 3) { const [a, b, c] = [base.i[i], base.i[i + 1], base.i[i + 2]]; if (!(dead[a] && dead[b] && dead[c])) out.push(a, b, c); } return new Uint16Array(out);
 }
 /** Smooth normals, worked out on the real points and then handed to the copies along each seam. */

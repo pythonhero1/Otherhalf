@@ -11,7 +11,7 @@ function solid(pos: Float32Array, src: Pack[string], uv: ArrayLike<number>, by: 
   const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(spread(pos, src), 3)); g.setAttribute("normal", new T.BufferAttribute(normals(pos, src, index), 3)); g.setAttribute("uv", new T.BufferAttribute(Float32Array.from(uv, (v) => v * by), 2)); g.setIndex(new T.BufferAttribute(index, 1)); return g;
 }
 const shoeFor = (who: Me["who"], shape: string) => (who === "m" ? (shape === "chino" || shape === "slim" ? "shoe-boots" : "shoe-trainers") : shape === "mini" || shape === "slim" ? "shoe-boots" : shape === "shorts" || shape === "jogger" ? "shoe-trainers" : "shoe-flats");
-type Piece = { mesh: T.Mesh; hide: Pack[string]; shape: string };
+type Piece = { mesh: T.Mesh; hide: Pack[string]; hem: number; shape: string };
 
 /** One person: a body in the chosen size, and every piece tried on so far. */
 export class Figure {
@@ -36,8 +36,9 @@ export class Figure {
         const look = looks[slug], s = shapes[look.shape], { shared, pos } = await garment(look.shape, this.body), g = solid(pos, shared.src, shared.uv, 1 / 3000, shared.i as Uint16Array), n = shared.src.length, e = new Uint8Array(n * 4), r = new Float32Array(n * 3);
         for (let i = 0; i < n; i++) { const v = shared.src[i]; for (let k = 0; k < 4; k++) e[i * 4 + k] = shared.edge[v * 4 + k]; for (let k = 0; k < 3; k++) r[i * 3 + k] = shared.rest[v * 3 + k] / 1500; }
         g.setAttribute("edge", new T.BufferAttribute(e, 4, true)); g.setAttribute("rest", new T.BufferAttribute(r, 3)); const mesh = new T.Mesh(g, cloth(look, s.kind, s.over)); mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; mesh.name = slug; this.group.add(mesh);
-        if (s.kind !== "top") { const k = shoeFor(this.me.who, look.shape); if (!this.shoes.has(k)) { const [x, map, hide] = await Promise.all([extra(k, this.body), picture(k), hides(k)]); if (!this.shoes.has(k)) { const m = new T.Mesh(solid(x.pos, x.shared.src, x.shared.uv, 1, x.shared.i as Uint16Array), new T.MeshStandardMaterial({ map, color: k === "shoe-boots" ? "#5a3d2e" : "#ffffff", roughness: 0.6, side: T.DoubleSide })); let low = 0; for (let i = 1; i < x.pos.length; i += 3) low = Math.min(low, x.pos[i]); m.castShadow = m.receiveShadow = true; m.visible = false; m.name = k; this.group.add(m); this.shoes.set(k, { mesh: m, low, hide }); } } }
-        const piece = { mesh, hide: shared.hide, shape: look.shape }; this.ready.set(slug, piece); return piece;
+        if (s.kind !== "top") { const k = shoeFor(this.me.who, look.shape); if (!this.shoes.has(k)) { const [x, map, hide] = await Promise.all([extra(k, this.body), picture(k), hides(k)]); if (!this.shoes.has(k)) { const m = new T.Mesh(solid(x.pos, x.shared.src, x.shared.uv, 1, x.shared.i as Uint16Array), new T.MeshStandardMaterial({ map, color: k === "shoe-boots" ? "#5a3d2e" : "#ffffff", roughness: 0.6, side: T.DoubleSide, polygonOffset: k === "shoe-trainers", polygonOffsetFactor: 0, polygonOffsetUnits: -1500 })); let low = 0; for (let i = 1; i < x.pos.length; i += 3) low = Math.min(low, x.pos[i]); m.castShadow = m.receiveShadow = true; m.visible = false; m.name = k; this.group.add(m); this.shoes.set(k, { mesh: m, low, hide }); } } }
+        let hem = Infinity; for (let i = 1; i < pos.length; i += 3) hem = Math.min(hem, pos[i]);
+        const piece = { mesh, hide: shared.hide, hem, shape: look.shape }; this.ready.set(slug, piece); return piece;
       })(); p.catch(() => this.worn.delete(slug)); this.worn.set(slug, p);
     }
     return p;
@@ -45,7 +46,7 @@ export class Figure {
   /** Shows one top and one bottom. Both have to be loaded. */
   wear(top: string, bottom: string) {
     const a = this.ready.get(top), b = this.ready.get(bottom); if (!a || !b) return false; for (const [k, p] of this.ready) p.mesh.visible = k === top || k === bottom;
-    const shoe = shoeFor(this.me.who, b.shape); for (const [k, s] of this.shoes) s.mesh.visible = k === shoe; const key = `${a.shape}/${b.shape}`; let f = this.faces.get(key); if (!f) { f = new T.BufferAttribute(showing(this.base, [a.hide, b.hide, this.shoes.get(shoe)?.hide ?? null]), 1); this.faces.set(key, f); } this.skin.geometry.setIndex(f); return true;
+    const shoe = shoeFor(this.me.who, b.shape); for (const [k, s] of this.shoes) s.mesh.visible = k === shoe; const key = `${a.shape}/${b.shape}`; let f = this.faces.get(key); if (!f) { f = new T.BufferAttribute(showing(this.base, [a.hide, this.shoes.get(shoe)?.hide ?? null], { hide: b.hide, hem: b.hem, pos: this.body.pos }), 1); this.faces.set(key, f); } this.skin.geometry.setIndex(f); return true;
   }
   /** Where the soles are, below the waist. */
   get soles() { const s = [...this.shoes.values()].find((x) => x.mesh.visible); return (s?.low ?? this.body.floor) - this.body.waist; }
