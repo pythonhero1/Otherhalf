@@ -4,6 +4,8 @@ A fashion app where the screen is cut at the waist. Swipe the top, swipe the bot
 
 **This is a concept project** by [Oderinde Stephen](https://oderindestephen.com). The shops, prices, followers and reviews are made up. Nothing is charged or delivered, and what you do is saved only in your own browser.
 
+**See it live:** [otherhalf-sooty.vercel.app](https://otherhalf-sooty.vercel.app). On a computer, scan the QR code with your phone to open it there.
+
 ![Otherhalf on a computer, with the whole window cut at the same waist as the phone](docs/desktop.webp)
 
 ## Mix
