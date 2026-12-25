@@ -7,7 +7,7 @@ export const stories: Story[] = [
     { title: "Sunday, doing nothing", text: "White canvas trousers and a long lunch. The trousers did not survive the lunch.", top: "stripe-tee", bottom: "utility-pants" } ] },
   { slug: "loud-trousers", title: "In defence of loud trousers", intro: "Most people buy the bright top and the black bottoms. Try it the other way up.", bg: "#ff9cc6", parts: [
     { title: "Start with something plain", text: "A big white tee gives the flowers room. You only have to be brave from the waist down.", top: "big-tee-white", bottom: "wide-florals" },
-    { title: "Pick out one colour", text: "There’s a green in these leaves that matches the cami almost exactly.", top: "knit-cami", bottom: "gold-palms" },
+    { title: "Pick out one colour", text: "There’s a green in these leaves that matches the vest almost exactly.", top: "knit-vest", bottom: "gold-palms" },
     { title: "Then stop being careful", text: "Daisies and palm leaves, both red. It works because they agree on the colour.", top: "daisy-blouse", bottom: "red-palms" } ] },
   { slug: "two-sizes", title: "Different sizes, same person", intro: "Clothes shops ask for your size as if you only had one.", bg: "#6fb6ff", parts: [
     { title: "Why we ask twice", text: "Lots of us are a different size above the waist and below it. Sets and suits never seem to know.", top: "boxy-tee", bottom: "cargos-rose" },

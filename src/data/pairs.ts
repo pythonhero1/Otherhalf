@@ -2,9 +2,9 @@ import { bottoms, itemOf, tops, type Half, type Item } from "./clothes";
 export type Pair = { top: string; bottom: string; loved: number; tag: string[] };
 /** Pairs other people have loved the most. */
 export const pairs: Pair[] = [
-  { top: "stripe-tee", bottom: "dot-skirt", loved: 2140, tag: ["Weekend"] }, { top: "crop-tee", bottom: "slim-chinos", loved: 1985, tag: ["Weekend", "Going out"] }, { top: "big-tee-white", bottom: "easy-shorts-navy", loved: 1760, tag: ["Weekend"] }, { top: "knit-cami", bottom: "wide-florals", loved: 1644, tag: ["Going out"] },
+  { top: "stripe-tee", bottom: "dot-skirt", loved: 2140, tag: ["Weekend"] }, { top: "crop-tee", bottom: "slim-chinos", loved: 1985, tag: ["Weekend", "Going out"] }, { top: "big-tee-white", bottom: "easy-shorts-navy", loved: 1760, tag: ["Weekend"] }, { top: "knit-vest", bottom: "wide-florals", loved: 1644, tag: ["Going out"] },
   { top: "daisy-blouse", bottom: "wide-legs", loved: 1520, tag: ["Work", "Going out"] }, { top: "big-tee-black", bottom: "cargos-lilac", loved: 1433, tag: ["Weekend"] }, { top: "rib-tank", bottom: "skinny-jeans", loved: 1390, tag: ["Going out"] }, { top: "boxy-tee", bottom: "linen-pants-brown", loved: 1204, tag: ["Work", "Weekend"] },
-  { top: "pearl-tank", bottom: "red-palms", loved: 1118, tag: ["Going out"] }, { top: "frill-cami", bottom: "denim-shorts", loved: 987, tag: ["Weekend"] }, { top: "rib-bralet", bottom: "palazzos", loved: 903, tag: ["Going out"] }, { top: "big-tee-white", bottom: "cropped-linen-mint", loved: 856, tag: ["Work"] },
+  { top: "pearl-knit", bottom: "red-palms", loved: 1118, tag: ["Going out"] }, { top: "sweatshirt", bottom: "denim-shorts", loved: 987, tag: ["Weekend"] }, { top: "roll-neck", bottom: "palazzos", loved: 903, tag: ["Going out"] }, { top: "big-tee-white", bottom: "cropped-linen-mint", loved: 856, tag: ["Work"] },
 ];
 export const pairKey = (top: string, bottom: string) => `${top}/${bottom}`;
 export const splitKey = (key: string): [Item, Item] | null => { const [a, b] = key.split("/").map(itemOf); return a?.half === "top" && b?.half === "bottom" ? [a, b] : null; };

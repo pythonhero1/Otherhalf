@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffc928", viewportFit: "cover", width: "device-width", initialScale: 1 };
 // Picks light or dark before the first paint, so the screen never flashes.
-const paint = `try{var l=JSON.parse(localStorage.getItem("otherhalf-1")||"{}").look;document.documentElement.dataset.look=l==="dark"||(l!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}`;
+const paint = `try{var l=JSON.parse(localStorage.getItem("otherhalf-2")||"{}").look;document.documentElement.dataset.look=l==="dark"||(l!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const qr = QRCode.create(siteUrl, { errorCorrectionLevel: "M" }).modules, dots = Array.from({ length: qr.size * qr.size }, (_, i) => (qr.data[i] ? `M${i % qr.size} ${Math.floor(i / qr.size)}h1v1h-1z` : "")).join("");
   // On a computer the whole window is cut at the same waist as the phone, in the same two colours.

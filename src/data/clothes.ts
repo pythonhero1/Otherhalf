@@ -1,7 +1,7 @@
 import cuts from "./cuts.json";
 
 export type Half = "top" | "bottom";
-export type Kind = "Tees" | "Tanks" | "Blouses" | "Trousers" | "Jeans" | "Skirts" | "Shorts" | "Shoes" | "Bags" | "Hats";
+export type Kind = "Tees" | "Tanks" | "Knits" | "Blouses" | "Trousers" | "Jeans" | "Skirts" | "Shorts" | "Shoes" | "Bags" | "Hats";
 export type Tint = "White" | "Black" | "Grey" | "Red" | "Orange" | "Yellow" | "Green" | "Blue" | "Pink" | "Purple" | "Brown" | "Metal";
 export type Size = string;
 export type Item = {
@@ -17,7 +17,7 @@ export const colours = { blue: "#2f55e8", sun: "#ffc928", pink: "#ff9cc6", lilac
 type Paint = keyof typeof colours;
 /** The text colour that can be read on each background. */
 export const inkOn = (bg: string) => (bg === colours.blue ? "#fffdf8" : "#17120f");
-export const clothesSizes = ["XS", "S", "M", "L", "XL"];
+export const clothesSizes = ["XS", "S", "M", "L", "XL", "2XL"];
 export const shoeSizes = ["36", "37", "38", "39", "40", "41"];
 
 const seed = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -31,41 +31,41 @@ const build = (half: Item["half"]) => ([slug, name, kind, tint, price, shop, bg,
 
 export const tops: Item[] = ([
   ["stripe-tee", "Stripe tee", "Tees", "Pink", 22, "mill-lane", "sun", "sky", "A neat little tee with stripes that go all the way round. It stops at the waist, so nothing needs tucking in.", "95% cotton, 5% elastane"],
-  ["knit-cami", "Knit cami", "Tanks", "Green", 28, "upstairs", "pink", "sun", "Ribbed, soft and a bit stretchy, with straps wide enough to hide a bra.", "80% cotton, 20% recycled polyamide"],
+  ["knit-vest", "Knit vest", "Knits", "Green", 28, "upstairs", "pink", "sun", "Ribbed, soft and a bit stretchy, with a round neck and no sleeves to roll up.", "80% cotton, 20% recycled polyamide"],
   ["crop-tee", "Crop tee", "Tees", "Orange", 18, "plainly", "lilac", "mint", "The loudest plain T-shirt we could find. Cut short, with a proper thick neckband.", "100% organic cotton"],
-  ["daisy-blouse", "Daisy blouse", "Blouses", "Red", 34, "big-noise", "mint", "sky", "Tiny daisies, tortoiseshell buttons and a tie at the front you can pull in or leave loose.", "100% viscose", { fresh: true }],
+  ["daisy-blouse", "Daisy blouse", "Blouses", "Red", 34, "big-noise", "mint", "sky", "Tiny daisies, wide sleeves to the elbow and enough cloth to move in.", "100% viscose", { fresh: true }],
   ["big-tee-white", "Big tee", "Tees", "White", 20, "plainly", "red", "blue", "Two sizes too big, on purpose. Heavy cotton that keeps its shape after a hundred washes.", "100% organic cotton, 240 gsm", { style: "big-tee" }],
-  ["rib-tank", "Rib tank", "Tanks", "Pink", 24, "big-noise", "blue", "mint", "A high neck, cut-in shoulders and a pink you can see from across the road.", "92% cotton, 8% elastane"],
-  ["rib-bralet", "Rib bralet", "Tanks", "Blue", 19, "upstairs", "red", "pink", "A ribbed bralet for hot days, or under an open shirt when it isn’t one.", "92% cotton, 8% elastane", { was: 26 }],
+  ["rib-tank", "Rib tank", "Tanks", "Pink", 24, "big-noise", "blue", "mint", "Fine ribs, bare arms and a pink you can see from across the road.", "92% cotton, 8% elastane"],
+  ["roll-neck", "Roll neck", "Knits", "Blue", 38, "upstairs", "red", "pink", "Ribbed from the chin to the wrists, and close enough to go under anything.", "70% merino wool, 30% cotton", { was: 48 }],
   ["boxy-tee", "Boxy tee", "Tees", "Yellow", 21, "mill-lane", "sky", "lilac", "Square shoulders, straight sides and mustard yellow. Better every time you wash it.", "100% cotton"],
-  ["frill-cami", "Frill cami", "Tanks", "White", 26, "upstairs", "blue", "red", "Poppers down the front and a wobbly lettuce edge, top and bottom.", "95% cotton, 5% elastane", { fresh: true }],
+  ["sweatshirt", "Sweatshirt", "Knits", "White", 36, "upstairs", "blue", "red", "Oatmeal, roomy and brushed on the inside. It stops at the waist, so your trousers get seen.", "80% organic cotton, 20% recycled polyester", { fresh: true }],
   ["big-tee-black", "Big tee", "Tees", "Black", 20, "plainly", "pink", "sun", "Two sizes too big, on purpose. Heavy cotton that keeps its shape after a hundred washes.", "100% organic cotton, 240 gsm", { style: "big-tee" }],
-  ["pearl-tank", "Pearl tank", "Tanks", "White", 32, "big-noise", "lilac", "red", "Fine knit with a handful of small pearls sewn on, as if somebody dropped them.", "60% cotton, 40% modal"],
+  ["pearl-knit", "Pearl knit", "Knits", "Blue", 32, "big-noise", "lilac", "red", "Fine navy knit with a handful of small pearls sewn on, as if somebody dropped them.", "60% cotton, 40% modal"],
 ] as Row[]).map(build("top"));
 
 export const bottoms: Item[] = ([
-  ["dot-skirt", "Dot skirt", "Skirts", "Red", 42, "upstairs", "pink", "mint", "A long button-through skirt with a split at the front, so you can still run for the bus.", "100% viscose"],
-  ["cargos-lilac", "Cargos", "Trousers", "Purple", 48, "mill-lane", "red", "sun", "Two big pockets, elastic ankles and a drawstring that really works.", "98% cotton, 2% elastane", { style: "cargos", fresh: true }],
-  ["slim-chinos", "Slim chinos", "Trousers", "Yellow", 39, "plainly", "blue", "lilac", "Bright yellow, tapered and cropped. The belt comes with them.", "97% cotton, 3% elastane"],
-  ["skinny-jeans", "Skinny jeans", "Jeans", "Blue", 52, "mill-lane", "sun", "pink", "High waist, close fit and one torn knee. Already broken in, so they’re soft from day one.", "92% cotton, 6% polyester, 2% elastane"],
+  ["dot-skirt", "Dot skirt", "Skirts", "Red", 42, "upstairs", "pink", "mint", "A long skirt with soft pleats and dots all the way round. There’s room to run for the bus.", "100% viscose"],
+  ["cargos-lilac", "Cargos", "Trousers", "Purple", 48, "mill-lane", "red", "sun", "A big pocket on each leg, ribbed ankles and a waist that gives.", "98% cotton, 2% elastane", { style: "cargos", fresh: true }],
+  ["slim-chinos", "Slim chinos", "Trousers", "Yellow", 39, "plainly", "blue", "lilac", "Bright yellow and tapered, with a proper waistband and pockets you can use.", "97% cotton, 3% elastane"],
+  ["skinny-jeans", "Skinny jeans", "Jeans", "Blue", 52, "mill-lane", "sun", "pink", "High waist, close fit and orange stitching. Already broken in, so they’re soft from day one.", "92% cotton, 6% polyester, 2% elastane"],
   ["palazzos", "Palazzos", "Trousers", "Green", 46, "upstairs", "red", "sun", "Wide, light and covered in flowers drawn in ink. They move when you do.", "100% viscose"],
   ["easy-shorts-navy", "Easy shorts", "Shorts", "Blue", 26, "plainly", "mint", "sun", "Sweatshirt cotton on the outside, brushed on the inside. Pockets, of course.", "100% organic cotton", { style: "easy-shorts" }],
   ["wide-legs", "Wide legs", "Trousers", "Black", 49, "big-noise", "lilac", "red", "A small black pattern you only notice up close. Dressed up or down, they do both.", "70% viscose, 30% polyester"],
   ["cropped-linen-mint", "Cropped linen", "Trousers", "Green", 44, "mill-lane", "sun", "pink", "Linen that stops above the ankle, for days when anything longer is too much.", "55% linen, 45% cotton", { style: "cropped-linen", was: 58 }],
   ["button-skirt", "Button skirt", "Skirts", "White", 36, "upstairs", "blue", "red", "White denim with five metal buttons down the front.", "98% cotton, 2% elastane"],
   ["wide-florals", "Wide florals", "Trousers", "Red", 47, "upstairs", "sky", "lilac", "Big, blowy trousers with faded roses. Wear them with something plain, or don’t.", "100% viscose"],
-  ["cut-offs", "Cut offs", "Shorts", "Red", 29, "big-noise", "sun", "mint", "Red denim, cut with scissors and left to fray.", "100% cotton"],
+  ["cut-offs", "Cut offs", "Shorts", "Red", 29, "big-noise", "sun", "mint", "Red denim cut short above the knee, for the first warm day and every one after.", "100% cotton"],
   ["linen-pants-brown", "Linen pants", "Trousers", "Brown", 45, "mill-lane", "pink", "sky", "A soft waist, a cord to tie and legs that taper. The trousers you’ll pack first.", "55% linen, 45% cotton", { style: "linen-pants" }],
   ["easy-shorts-pink", "Easy shorts", "Shorts", "Pink", 26, "plainly", "blue", "sun", "Sweatshirt cotton on the outside, brushed on the inside. Pockets, of course.", "100% organic cotton", { style: "easy-shorts" }],
-  ["utility-pants", "Utility pants", "Trousers", "White", 54, "big-noise", "red", "blue", "White canvas with four pockets on each leg and a black cord.", "100% cotton canvas", { fresh: true }],
+  ["utility-pants", "Utility pants", "Trousers", "White", 54, "big-noise", "red", "blue", "White canvas with a patch pocket on each leg, ready for tools or snacks.", "100% cotton canvas", { fresh: true }],
   ["red-palms", "Red palms", "Trousers", "Red", 47, "upstairs", "mint", "lilac", "Red palm leaves on trousers as wide as the leaves are.", "100% viscose"],
-  ["denim-shorts", "Denim shorts", "Shorts", "Blue", 32, "mill-lane", "pink", "sun", "Dark denim, turned up once at the hem.", "99% cotton, 1% elastane"],
+  ["denim-shorts", "Denim shorts", "Shorts", "Blue", 32, "mill-lane", "pink", "sun", "Dark denim with a high waist and copper stitching.", "99% cotton, 1% elastane"],
   ["linen-pants-ochre", "Linen pants", "Trousers", "Yellow", 45, "mill-lane", "sky", "lilac", "A soft waist, a cord to tie and legs that taper. The trousers you’ll pack first.", "55% linen, 45% cotton", { style: "linen-pants" }],
   ["joggers", "Joggers", "Trousers", "Grey", 38, "plainly", "sun", "pink", "Grey marl joggers that look like you meant it.", "80% cotton, 20% recycled polyester"],
   ["easy-shorts-green", "Easy shorts", "Shorts", "Green", 26, "plainly", "lilac", "red", "Sweatshirt cotton on the outside, brushed on the inside. Pockets, of course.", "100% organic cotton", { style: "easy-shorts" }],
   ["cropped-linen-mauve", "Cropped linen", "Trousers", "Purple", 44, "mill-lane", "red", "mint", "Linen that stops above the ankle, for days when anything longer is too much.", "55% linen, 45% cotton", { style: "cropped-linen", was: 58 }],
   ["gold-palms", "Gold palms", "Trousers", "Yellow", 47, "upstairs", "blue", "pink", "Gold palm leaves on trousers as wide as the leaves are.", "100% viscose"],
-  ["cargos-rose", "Cargos", "Trousers", "Pink", 48, "mill-lane", "mint", "sky", "Two big pockets, elastic ankles and a drawstring that really works.", "98% cotton, 2% elastane", { style: "cargos", fresh: true }],
+  ["cargos-rose", "Cargos", "Trousers", "Pink", 48, "mill-lane", "mint", "sky", "A big pocket on each leg, ribbed ankles and a waist that gives.", "98% cotton, 2% elastane", { style: "cargos", fresh: true }],
   ["easy-shorts-red", "Easy shorts", "Shorts", "Red", 26, "plainly", "sky", "pink", "Sweatshirt cotton on the outside, brushed on the inside. Pockets, of course.", "100% organic cotton", { style: "easy-shorts" }],
 ] as Row[]).map(build("bottom"));
 
@@ -86,9 +86,10 @@ export const items: Item[] = [...tops, ...bottoms, ...extras];
 const bySlug = new Map(items.map((i) => [i.slug, i]));
 export const itemOf = (slug: string) => bySlug.get(slug);
 export const halves = { top: tops, bottom: bottoms };
-export const cutOf = (slug: string) => (cuts as unknown as Record<string, number[]>)[slug];
+/** How big a picture is, and where its middle is. Worn pieces all share one frame, so any top meets any bottom at the waist. */
+export const cutOf = (slug: string) => { const h = bySlug.get(slug)?.half; return h === "top" ? [210, 206, 105] : h === "bottom" ? [210, 340, 105] : (cuts as unknown as Record<string, number[]>)[slug]; };
 export const colourways = (i: Item) => items.filter((x) => x.style === i.style);
-export const kinds: Record<Item["half"], Kind[]> = { top: ["Tees", "Tanks", "Blouses"], bottom: ["Trousers", "Jeans", "Skirts", "Shorts"], extra: ["Shoes", "Bags", "Hats"] };
+export const kinds: Record<Item["half"], Kind[]> = { top: ["Tees", "Tanks", "Knits", "Blouses"], bottom: ["Trousers", "Jeans", "Skirts", "Shorts"], extra: ["Shoes", "Bags", "Hats"] };
 /** The size chosen for this kind of thing, if the piece comes in it. */
 export const sizeFor = (i: Item, sizes: { top: Size; bottom: Size; shoe: Size }) => (i.sizes.length === 1 ? i.sizes[0] : i.kind === "Shoes" ? sizes.shoe : i.half === "top" ? sizes.top : sizes.bottom);
 /** Two halves never sit on the same colour. */

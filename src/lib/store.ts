@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
 import { itemOf, sizeFor, type Item } from "@/data/clothes";
+import { someone, type Me } from "@/data/people";
 import { shopOf } from "@/data/shops";
 import { answer, cash, lineId, quote, type Lang, type Line, type Money, type Piece, type Quote, type Way } from "./rules";
 import { say } from "./words";
@@ -11,7 +12,7 @@ export type Order = { id: number; lines: Line[]; quote: Quote; way: Way; to: Add
 export type Said = { me: boolean; text: string };
 export type Review = { name: string; stars: number; text: string };
 export type State = {
-  user: { name: string; email: string; phone: string } | null; sizes: { top: string; bottom: string; shoe: string }; front: { top: string; bottom: string };
+  user: { name: string; email: string; phone: string } | null; me: Me; sizes: { top: string; bottom: string; shoe: string }; front: { top: string; bottom: string };
   lines: Line[]; code: string | null; way: Way; items: string[]; pairs: string[]; follows: string[]; addresses: Address[]; address: string; cards: Card[]; pay: string; orders: Order[];
   chats: Record<string, Said[]>; reviews: Record<string, Review[]>; recent: string[]; lang: Lang; money: Money; look: "auto" | "light" | "dark"; read: number; hinted: boolean; news: boolean;
 };
@@ -19,11 +20,11 @@ const day = 864e5, home: Address = { id: "home", label: "Home", name: "Ama Reed"
 const pair = (a: string, b: string): Line => { const items = [{ slug: a, size: "S" }, { slug: b, size: "L" }]; return { id: lineId(items), items, count: 1 }; };
 const past = (id: number, ago: number, now: number, lines: Line[], more: Partial<Order> = {}): Order => ({ id, lines, quote: quote(lines, null, "standard", 0), way: "standard", to: home, pay: "Visa 4242", placedAt: now - ago * day, ...more });
 const fresh = (now: number): State => ({
-  user: { name: "Ama Reed", email: "ama@example.com", phone: "+1 555 0142" }, sizes: { top: "S", bottom: "L", shoe: "38" }, front: { top: "stripe-tee", bottom: "dot-skirt" }, lines: [], code: null, way: "standard", items: ["knit-cami", "red-heels"], pairs: ["crop-tee/slim-chinos", "daisy-blouse/wide-legs"], follows: ["upstairs"],
+  user: { name: "Ama Reed", email: "ama@example.com", phone: "+1 555 0142" }, me: someone.f, sizes: { top: "S", bottom: "L", shoe: "38" }, front: { top: "stripe-tee", bottom: "dot-skirt" }, lines: [], code: null, way: "standard", items: ["knit-vest", "red-heels"], pairs: ["crop-tee/slim-chinos", "daisy-blouse/wide-legs"], follows: ["upstairs"],
   addresses: [home, work], address: "home", cards: [{ id: "c1", name: "Ama Reed", last: "4242", until: "09/29", brand: "Visa" }], pay: "c1", orders: [past(2046, 6, now, [pair("boxy-tee", "linen-pants-brown")]), past(2019, 24, now, [pair("rib-tank", "skinny-jeans")], { returned: ["0:1"] })],
   chats: {}, reviews: {}, recent: ["wide trousers", "stripes"], lang: "en", money: "USD", look: "auto", read: 0, hinted: false, news: true,
 });
-export const KEY = "otherhalf-1"; const server = fresh(Date.UTC(2026, 0, 1)); let state = server, loaded = false; const heard = new Set<() => void>();
+export const KEY = "otherhalf-2"; const server = fresh(Date.UTC(2026, 0, 1)); let state = server, loaded = false; const heard = new Set<() => void>();
 function load() { loaded = true; const first = fresh(Date.now()); try { const s = JSON.parse(localStorage.getItem(KEY) ?? "null"); state = s ? { ...first, ...s } : first; } catch { state = first; } }
 export const get = () => { if (!loaded && typeof window !== "undefined") load(); return state; };
 export function set(change: Partial<State> | ((s: State) => Partial<State>)) { const s = get(); state = { ...s, ...(typeof change === "function" ? change(s) : change) }; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} heard.forEach((f) => f()); }

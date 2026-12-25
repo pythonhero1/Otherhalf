@@ -11,14 +11,38 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "clothes": "node scripts/clothes.mjs",
     "names": "node scripts/names.mjs",
     "screenshots": "node scripts/pictures.mjs"
   },
-  "dependencies": { "next": "16.5.3", "qrcode": "^1.5.4", "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": {
-    "@axe-core/playwright": "^4.14.1", "@playwright/test": "1.63.0", "@tailwindcss/turbopack": "4.3.3", "@types/node": "^22.20.8", "@types/qrcode": "^1.5.6", "@types/react": "^19", "@types/react-dom": "^19",
-    "eslint": "^10", "eslint-config-next": "16.5.3", "sharp": "^0.35.6", "tailwindcss": "4.3.3", "typescript": "^5", "vite": "^8.4.5", "vitest": "^5.1.2"
+  "dependencies": {
+    "next": "16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.180.0"
   },
-  "overrides": { "playwright-core": "1.63.0" },
-  "engines": { "node": ">=22" }
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

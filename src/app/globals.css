@@ -19,13 +19,13 @@ button:disabled { cursor: not-allowed; }
 
 /* The app: the whole screen on a phone, inside a phone on anything wider. */
 .phone { position: fixed; inset: 0; overflow: hidden; background: var(--color-paper); container-type: size; view-transition-name: phone; }
-.phone > * { --u: min(100cqw / 390, 100cqh / 740); --seam: calc(306 * var(--u) + max(0px, var(--top) - 14px)); }
+.phone > * { --u: min(100cqw / 390, 100cqh / 740); --seam: calc(284 * var(--u) + max(0px, var(--top) - 14px)); }
 .beside, .clock { display: none; }
 @media (min-width: 600px) {
   :root { --ph: min(844px, 100dvh - 48px); }
   .phone { --top: 40px; --foot: 6px; inset: auto; left: 50%; top: 50%; width: 390px; height: var(--ph); translate: -50% -50%; border-radius: 46px; box-shadow: 0 0 0 9px #0b0806, 0 0 0 10px #4a3f37, 0 40px 80px -20px #0008; }
   .clock { display: flex; position: absolute; z-index: 40; inset: 0 0 auto; height: 42px; align-items: center; justify-content: space-between; padding: 6px 30px 0; font-weight: 700; font-size: 15px; pointer-events: none; }
-  .beside { display: block; position: fixed; inset: 0; --seam: calc(50dvh - var(--ph) / 2 + min(306px, var(--ph) * .4135) + 26px); }
+  .beside { display: block; position: fixed; inset: 0; --seam: calc(50dvh - var(--ph) / 2 + min(284px, var(--ph) * .3838) + 26px); }
   .beside .words { display: none; }
 }
 @media (min-width: 1000px) { .phone { left: auto; right: max(9vw, 60px); translate: 0 -50%; } .beside .words { display: block; } }
@@ -68,6 +68,12 @@ textarea.field { height: auto; padding-block: 14px; }
 .reel:focus-visible { outline-offset: -5px; box-shadow: none; }
 .page { position: absolute; inset: 0; will-change: transform; transition: background-color .3s; }
 .page img { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.page[data-live] img { opacity: 0; }
+/* The 3D picture lies over whichever box has borrowed it. */
+.body3d { position: absolute; inset: 0; pointer-events: none; }
+canvas[aria-hidden] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.still3d img { position: absolute; max-width: none; pointer-events: none; }
+.dot { border-radius: 50%; padding: 4px; } .dot:has(:checked) { box-shadow: 0 0 0 3px var(--color-ink); }
 .arrows { opacity: 0; pointer-events: none; transition: opacity .2s; }
 .arrows:has(:focus-visible) { opacity: 1; pointer-events: auto; }
 @media (hover: hover) { .reel:hover .arrows { opacity: 1; pointer-events: auto; } }
