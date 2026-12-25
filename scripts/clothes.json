@@ -1,0 +1,18 @@
+{
+  "about": "Each photo, and where the middle of the waist is: x and y as a share of the photo, then how wide the hips or waist are. 'white' lifts the clothes off a white studio wall; 'net' uses the IS-Net model.",
+  "top": {
+    "stripe-tee": ["pexels:39457542", 0.46, 0.69, 0.55, "white"], "big-tee-white": ["pexels:39457678", 0.48, 0.62, 0.48, "white"], "big-tee-black": ["pexels:39457698", 0.48, 0.64, 0.52, "net"],
+    "boxy-tee": ["pexels:39457480", 0.49, 0.70, 0.58, "white"], "crop-tee": ["pexels:39457541", 0.47, 0.745, 0.60, "white"], "rib-tank": ["pexels:39457492", 0.48, 0.60, 0.50, "white"], "rib-bralet": ["pexels:39457493", 0.52, 0.68, 0.56, "white"],
+    "knit-cami": ["pexels:39457694", 0.49, 0.78, 0.62, "white"], "frill-cami": ["pexels:39457670", 0.51, 0.72, 0.62, "white"], "pearl-tank": ["pexels:39457575", 0.48, 0.86, 0.63, "white"], "daisy-blouse": ["pexels:39457572", 0.48, 0.80, 0.62, "white"]
+  },
+  "bottom": {
+    "dot-skirt": ["pexels:39457516", 0.50, 0.045, 0.36, "net"], "button-skirt": ["pexels:39457537", 0.47, 0.03, 0.38, "net"], "skinny-jeans": ["pexels:39457662", 0.53, 0.03, 0.34, "net"], "denim-shorts": ["pexels:39457531", 0.49, 0.04, 0.35, "net"], "cut-offs": ["pexels:39457661", 0.49, 0.03, 0.36, "net"],
+    "easy-shorts-navy": ["pexels:39457546", 0.41, 0.06, 0.37, "net"], "easy-shorts-pink": ["pexels:39457547", 0.44, 0.06, 0.37, "net"], "easy-shorts-green": ["pexels:39457550", 0.41, 0.06, 0.37, "net"], "easy-shorts-red": ["pexels:39457549", 0.45, 0.05, 0.37, "net"],
+    "cargos-lilac": ["pexels:39457564", 0.50, 0.05, 0.38, "net"], "cargos-rose": ["pexels:39457565", 0.50, 0.05, 0.37, "net"], "utility-pants": ["pexels:39457505", 0.52, 0.09, 0.40, "net"], "joggers": ["pexels:39457507", 0.40, 0.05, 0.33, "net"], "slim-chinos": ["pexels:39457559", 0.49, 0.03, 0.36, "net"],
+    "linen-pants-brown": ["pexels:39457503", 0.45, 0.05, 0.37, "net"], "linen-pants-ochre": ["pexels:39457504", 0.47, 0.05, 0.38, "net"], "cropped-linen-mint": ["pexels:39457558", 0.47, 0.05, 0.35, "net"], "cropped-linen-mauve": ["pexels:39457557", 0.47, 0.05, 0.36, "net"],
+    "palazzos": ["pexels:39457696", 0.52, 0.05, 0.36, "net"], "wide-florals": ["pexels:39457509", 0.42, 0.045, 0.34, "net"], "red-palms": ["pexels:39457510", 0.38, 0.06, 0.36, "net"], "gold-palms": ["pexels:39457560", 0.49, 0.03, 0.37, "white"], "wide-legs": ["pexels:39457561", 0.44, 0.05, 0.36, "net"]
+  },
+  "extra": {
+    "red-heels": "pexels:39457479", "maze-heels": "pexels:39457481", "silver-heels": "pexels:39457483", "slingbacks": "pexels:39457486", "gold-heels": "pexels:39457489", "block-mules": "pexels:39457490", "colour-heels": "pexels:39457491", "beetle-boots": "pexels:6046235", "woven-bag": "unsplash:1598532163257-ae3c6b2524b6", "plain-cap": "unsplash:1588850561407-ed78c282e89b"
+  }
+}

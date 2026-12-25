@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "Otherhalf (concept)", short_name: "Otherhalf", description: "Swipe a top and a bottom until they match.", start_url: "/", display: "standalone", background_color: "#ffc928", theme_color: "#ffc928", icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/apple-icon.png", sizes: "180x180", type: "image/png" }] }; }
