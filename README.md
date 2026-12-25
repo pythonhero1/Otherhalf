@@ -58,7 +58,7 @@ Next.js 16, React 19, TypeScript, Tailwind CSS 4 and three.js. The reels, bodies
 ## Checks
 
 - 22 unit tests cover prices, pairs, codes, stock, search, contrast, translations, order stages and how bodies are blended.
-- 198 browser tests, on desktop and phone sizes, cover the body picker, the 3D studio, phones without 3D, swiping, buying, returns, sign up and every form.
+- 200 browser tests, on desktop and phone sizes, cover the body picker, the 3D studio, phones without 3D, swiping, buying, returns, sign up and every form.
 - Automated accessibility checks (axe) find no problems on 37 pages, light and dark, and on the main panels. The decorative clock on the desktop phone is left out and tested separately.
 - No page is wider than a 320-pixel phone in any of the three languages.
 - Lighthouse, mobile, on a local production build: 99 for performance on Mix and 100 on Pairs, and 100 for accessibility, best practices and search on both. The 3D is fetched only once the page is quiet.

@@ -24,7 +24,7 @@ const big = (z: string) => (z.length > 2 ? "min(50px, 9cqh)" : "min(84px, 15cqh)
 function Body({ live }: { live: boolean }) {
   const t = useT(), { back } = useMove(), s = useStore(), [me, setMe] = useState(() => (live ? get().me : someone.f)), [sizes, setSizes] = useState(() => (live ? get().sizes : { top: "S", bottom: "L", shoe: "38" })), [tab, setTab] = useState("Body"), box = useRef<HTMLDivElement>(null);
   const a = itemOf(s.front.top)!, b = itemOf(s.front.bottom)!, turn = useTurn();
-  const { state, again } = useLive(box, live, me, sizes, [a.slug, b.slug], ({ stage, figure, w, h }) => { const more = turn.step(); stage.plate.visible = false; if (!figure.wear(a.slug, b.slug)) return; stage.clear(); const u = h / 18.8; stage.draw({ u, seam: h * 0.4, mid: w / 2, turn: turn.at }); return more; });
+  const { state, again } = useLive(box, live, me, sizes, [a.slug, b.slug], ({ stage, figure, w, h }) => { const more = turn.step(); stage.plate.visible = false; if (!figure.wear(a.slug, b.slug)) return; stage.clear(); const u = Math.min(h / 18.8, (h * 0.572) / -figure.soles); stage.draw({ u, seam: h * 0.4, mid: w / 2, turn: turn.at }); return more; });
   useEffect(() => turn.tell(again), [turn, again]);
   const put = (x: Partial<Me>) => setMe({ ...me, ...x }), be = (who: Me["who"]) => who !== me.who && setMe({ ...me, who, hair: someone[who].hair });
   return <div className="screen"><main className="flex min-h-0 flex-1 flex-col"><h1 className="sr-only">{t("This is me")}</h1>

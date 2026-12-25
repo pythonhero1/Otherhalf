@@ -43,6 +43,8 @@ export function useLive(host: RefObject<HTMLElement | null>, on: boolean, me: Me
     // `key` and `want` stand for the person and the pieces.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on, key, want, again, host]);
+  // The page changes once more when the person appears, so draw again after that.
+  useEffect(() => { if (state === "on") again(); }, [state, again]);
   useEffect(() => { const e = host.current; if (!e) return; const o = new ResizeObserver(again); o.observe(e); return () => { o.disconnect(); cancelAnimationFrame(frame.current); frame.current = 0; }; }, [again, host]);
   return { state, again, shot };
 }

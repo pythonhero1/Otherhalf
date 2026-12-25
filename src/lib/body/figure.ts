@@ -87,7 +87,7 @@ export class Stage {
   draw(v: View, half: "whole" | "top" | "bottom" = "whole", x = 0) {
     const f = this.figure; if (!f) return; const near = 20, s = near / FAR / v.u, c = this.camera, tilt = v.tilt ?? 0; f.group.rotation.y = v.turn ?? 0; f.group.position.x = 0;
     // The eye is level with the waist, so the waist is a straight line across the picture wherever you look.
-    c.projectionMatrix.makePerspective(-(v.mid + x) * s, (this.w - v.mid - x) * s, v.seam * s, -(this.h - v.seam) * s, near, 160); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.position.set(0, Math.sin(tilt) * FAR, Math.cos(tilt) * FAR); c.up.set(0, 1, 0); c.lookAt(0, 0, 0); c.updateMatrix(); c.updateMatrixWorld(true);
+    c.projectionMatrix.makePerspective(-(v.mid + x) * s, (this.w - v.mid - x) * s, v.seam * s, -(this.h - v.seam) * s, near, 160); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.position.set(0, Math.sin(tilt) * FAR, Math.cos(tilt) * FAR); c.up.set(0, 1, 0); c.updateMatrix(); c.lookAt(0, 0, 0); c.updateMatrix(); c.updateMatrixWorld(true);
     const y = f.soles; this.floor.position.y = this.plate.visible ? y - 0.42 : y; this.floor.position.z = this.plate.visible ? 60 - WALL : 0; this.plate.position.y = y - 0.21; this.sun.position.set(-13, 25, 21); this.renderer.setScissorTest(half !== "whole");
     if (half === "top") this.renderer.setScissor(0, this.h - v.seam, this.w, v.seam); else if (half === "bottom") this.renderer.setScissor(0, 0, this.w, this.h - v.seam); this.renderer.render(this.scene, c);
   }
