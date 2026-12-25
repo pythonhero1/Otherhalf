@@ -17,6 +17,9 @@ function Row({ name, children }: { name: string; children: ReactNode }) { return
 function Choice({ group, on, pick, children, className = "" }: { group: string; on: boolean; pick: () => void; children: ReactNode; className?: string }) { return <label className={`relative cursor-pointer ${className}`}><input type="radio" name={group} className="sr-only" checked={on} onChange={pick} />{children}</label>; }
 const Dot = ({ hex, name }: { hex: string; name: string }) => <><span aria-hidden className="block size-11 rounded-full shadow-[inset_0_0_0_1.5px_#17120f40]" style={{ background: hex }} /><span className="sr-only">{name}</span></>;
 
+/** The size, set as large as the space beside the person allows. */
+const big = (z: string) => (z.length > 2 ? "min(50px, 9cqh)" : "min(84px, 15cqh)");
+
 /** Who wears the clothes: the body, the two sizes, the skin and the hair. The person changes as you choose. */
 function Body({ live }: { live: boolean }) {
   const t = useT(), { back } = useMove(), s = useStore(), [me, setMe] = useState(() => (live ? get().me : someone.f)), [sizes, setSizes] = useState(() => (live ? get().sizes : { top: "S", bottom: "L", shoe: "38" })), [tab, setTab] = useState("Body"), box = useRef<HTMLDivElement>(null);
@@ -27,7 +30,7 @@ function Body({ live }: { live: boolean }) {
   return <div className="screen"><main className="flex min-h-0 flex-1 flex-col"><h1 className="sr-only">{t("This is me")}</h1>
     <div ref={box} className="vivid relative min-h-0 flex-1 cursor-grab touch-none overflow-hidden [container-type:size]" {...turn.bind} role="img" aria-label={t("A person in your sizes: {top} on top, {bottom} below", { top: sizes.top, bottom: sizes.bottom })}>
       <span className="absolute inset-x-0 top-0 h-[40%] overflow-hidden" style={{ background: a.bg }}>{state !== "on" && <span className="still3d"><Cut i={a} unit="100cqh / 540" first /></span>}</span><span className="absolute inset-x-0 top-[40%] bottom-0 overflow-hidden" style={{ background: ground(b, a) }}>{state !== "on" && <span className="still3d"><Cut i={b} unit="100cqh / 540" first /></span>}</span>
-      <p aria-hidden className="loud num pointer-events-none absolute right-[calc(50%+92*100cqh/540)] top-[40%] flex -translate-y-full items-end pb-1 text-[min(84px,15cqh)] !leading-[.8]">{sizes.top}</p><p aria-hidden className="loud num pointer-events-none absolute right-[calc(50%+92*100cqh/540)] top-[40%] pt-2.5 text-[min(84px,15cqh)] !leading-[.8]">{sizes.bottom}</p></div>
+      <p aria-hidden className="loud num pointer-events-none absolute right-[calc(50%+92*100cqh/540)] top-[40%] flex -translate-y-full items-end pb-1 !leading-[.8]" style={{ fontSize: big(sizes.top) }}>{sizes.top}</p><p aria-hidden className="loud num pointer-events-none absolute right-[calc(50%+92*100cqh/540)] top-[40%] pt-2.5 !leading-[.8]" style={{ fontSize: big(sizes.bottom) }}>{sizes.bottom}</p></div>
     <div className="pointer-events-none absolute left-4 [&>*]:pointer-events-auto" style={{ top: "calc(14px + var(--top))" }}><Back to="/you" /></div>
     <div className="relative flex-none rounded-t-[28px] bg-paper pt-4">
       <div role="group" aria-label={t("Show")} className="row gap-1.5 !px-4">{["Body", "Skin", "Hair", "Shoes"].map((x) => <button key={x} type="button" className="chip !min-h-[42px] flex-1 !px-2" aria-pressed={tab === x} onClick={() => setTab(x)}>{t(x)}</button>)}</div>
